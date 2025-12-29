@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Kanban Board</h1>
+        
+        <div class="board">
+            <div class="column todo" data-column="todo">
+                <div class="column-header">
+                    <div class="column-title">To-Do</div>
+                    <button class="add-task-btn" onclick="openAddTaskModal('todo')">+ Add Task</button>
+                </div>
+                <div class="tasks-container" id="todo-tasks">
+                    <!-- Tasks will be added here -->
+                </div>
+            </div>
+
+            <div class="column doing" data-column="doing">
+                <div class="column-header">
+                    <div class="column-title">Doing</div>
+                    <button class="add-task-btn" onclick="openAddTaskModal('doing')">+ Add Task</button>
+                </div>
+                <div class="tasks-container" id="doing-tasks">
+                    <!-- Tasks will be added here -->
+                </div>
+            </div>
+
+            <div class="column done" data-column="done">
+                <div class="column-header">
+                    <div class="column-title">Done</div>
+                    <button class="add-task-btn" onclick="openAddTaskModal('done')">+ Add Task</button>
+                </div>
+                <div class="tasks-container" id="done-tasks">
+                    <!-- Tasks will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for adding tasks -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <h2>Add New Task</h2>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskTitle">Task Title</label>
+                    <input type="text" id="taskTitle" required placeholder="Enter task title">
+                </div>
+                <div class="form-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" placeholder="Enter task description (optional)"></textarea>
+                </div>
+                <input type="hidden" id="taskColumn">
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddTaskModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
